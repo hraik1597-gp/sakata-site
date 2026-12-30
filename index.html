@@ -95,15 +95,24 @@ const n=new Date();let a=n.getFullYear()-2000;if(n.getMonth()<11||n.getDate()<24
 </script>
 <script src="posts.js"></script>
 <script>
-(window.POSTS||[]).forEach(function(p){
+function renderPosts(list){
+  document.getElementById('posts').textContent='';
+  list.forEach(function(p){
   function el(t,c){var e=document.createElement(t);if(c)e.textContent=c;return e}
   var a=el('article');a.className='post';
   var d=el('time',p.date.replace(/-/g,'.'));d.dateTime=p.date;
   var h=el('b',p.title);h.style.cssText='display:block;font-size:20px;margin:4px 0 12px';
   a.append(d,h);
-  if(p.photo){var i=el('img');i.src=p.photo;i.alt=p.title;i.style.marginBottom='16px';a.append(i)}
+  if(p.photo){var i=el('img');i.referrerPolicy='no-referrer';i.src=p.photo;i.alt=p.title;i.style.marginBottom='16px';a.append(i)}
   p.body.trim().split(/\n\s*\n/).forEach(function(t){var q=el('p',t);q.style.whiteSpace='pre-line';a.append(q)});
   document.getElementById('posts').append(a);
-});
+  });
+}
+renderPosts(window.POSTS||[]);
+// Googleフォームの投稿を読み込み、新しい順に上へ追加
+var g=document.createElement('script');
+g.src='https://script.google.com/macros/s/AKfycbwSeIXrywaUbmoFldYE8E_sbai95f3Afgvrif-Yte2_mPAIT5tjb-T1wCORJTtvJ9tM/exec';
+g.onload=function(){renderPosts((window.GPOSTS||[]).concat(window.POSTS||[]))};
+document.body.append(g);
 </script>
 </body></html>
